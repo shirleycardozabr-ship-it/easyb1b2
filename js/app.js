@@ -14,11 +14,22 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function startApp() {
-  // For scaffold: navigate to form.html if it exists, otherwise show an accessible message
+  const goToForm = () => { window.location.href = 'form.html'; };
+
+  // If running from the file system, avoid fetch and just navigate
+  if (location.protocol === 'file:') {
+    goToForm();
+    return;
+  }
+
+  // Otherwise try a HEAD request and fall back to navigation on network error
   fetch('form.html', { method: 'HEAD' }).then(resp => {
-    if (resp.ok) window.location.href = 'form.html';
+    if (resp.ok) goToForm();
     else showMessage('Formulário ainda não implementado.');
-  }).catch(() => showMessage('Formulário ainda não implementado.'));
+  }).catch(() => {
+    // Network error or CORS — try navigating anyway (more reliable UX)
+    goToForm();
+  });
 }
 
 function showMessage(msg) {

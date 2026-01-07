@@ -29,4 +29,18 @@ function setLang(lang) {
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false');
   });
+
+  try {
+    localStorage.setItem('easyb1b2_lang', lang);
+  } catch (e) {
+    // localStorage may be unavailable in some environments
+  }
 }
+
+// Initialize language on load using saved preference or default
+document.addEventListener('DOMContentLoaded', function() {
+  const saved = (function() {
+    try { return localStorage.getItem('easyb1b2_lang'); } catch (e) { return null; }
+  })() || 'pt';
+  setLang(saved);
+});
