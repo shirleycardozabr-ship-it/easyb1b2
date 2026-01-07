@@ -14,23 +14,23 @@
 
     <form id="visa-form" novalidate>
       <div>
-        <label for="fullName">Nome completo</label>
-        <input id="fullName" name="fullName" type="text" required aria-required="true">
+        <label for="fullName" data-i18n="form_name">Nome completo</label>
+        <input id="fullName" name="fullName" type="text" required aria-required="true" placeholder="" data-i18n-placeholder="form_name">
       </div>
 
       <div>
-        <label for="email">E-mail</label>
-        <input id="email" name="email" type="email" required aria-required="true">
+        <label for="email" data-i18n="form_email">E-mail</label>
+        <input id="email" name="email" type="email" required aria-required="true" placeholder="" data-i18n-placeholder="form_email">
       </div>
 
       <div>
-        <label for="passport">Número do passaporte</label>
-        <input id="passport" name="passport" type="text" required aria-required="true">
+        <label for="passport" data-i18n="form_passport">Número do passaporte</label>
+        <input id="passport" name="passport" type="text" required aria-required="true" placeholder="" pattern="[A-Za-z0-9]{6,9}" minlength="6" maxlength="9" data-i18n-placeholder="form_passport">
       </div>
 
       <div style="margin-top:1rem; display:flex; gap:.5rem; justify-content:center;">
-        <button id="save-btn" type="submit" aria-label="Salvar e continuar">Salvar e continuar</button>
-        <a class="button-link" role="button" href="index.html">Voltar</a>
+        <button id="save-btn" type="submit" aria-label="Salvar e continuar" data-i18n="save_continue">Salvar e continuar</button>
+        <a class="button-link" role="button" href="index.html" data-i18n="back">Voltar</a>
       </div>
     </form>
 
