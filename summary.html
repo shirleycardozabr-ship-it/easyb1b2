@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EasyB1B2 — Resumo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#summary">Pular para o resumo</a>
+  <main id="main" class="container" role="main">
+    <h1>Resumo</h1>
+    <p id="summary-desc">Confira os dados abaixo antes de gerar o PDF.</p>
+
+    <div id="summary-data" style="text-align:left; margin-top:1rem;"></div>
+
+    <div style="margin-top:1.25rem; display:flex; gap:.5rem; justify-content:center;">
+      <button id="print-btn">Gerar PDF / Imprimir</button>
+      <button id="edit-btn">Editar</button>
+    </div>
+
+    <div id="summary-status" role="status" aria-live="polite" class="sr-only"></div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const data = JSON.parse(localStorage.getItem('easyb1b2_form') || '{}');
+      const container = document.getElementById('summary-data');
+      if (!container) return;
+
+      if (Object.keys(data).length === 0) {
+        container.innerHTML = '<p>Nenhum dado encontrado. <a href="form.html">Preencha o formulário</a>.</p>';
+        return;
+      }
+
+      container.innerHTML = `
+        <p><strong>Nome:</strong> ${escapeHtml(data.fullName || '')}</p>
+        <p><strong>E-mail:</strong> ${escapeHtml(data.email || '')}</p>
+        <p><strong>Passaporte:</strong> ${escapeHtml(data.passport || '')}</p>
+      `;
+
+      document.getElementById('print-btn').addEventListener('click', () => {
+        const status = document.getElementById('summary-status');
+        if (status) status.textContent = 'Preparando para imprimir...';
+        window.print();
+      });
+
+      document.getElementById('edit-btn').addEventListener('click', () => {
+        window.location.href = 'form.html';
+      });
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"]+/g, function (s) {
+          return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s]);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

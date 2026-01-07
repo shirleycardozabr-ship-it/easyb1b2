@@ -1,0 +1,10 @@
+{
+  "name": "easyb1b2",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "http-server -p 8000 -c-1",
+    "serve:py": "python -m http.server 8000"
+  },
+  "devDependencies": {}
+}

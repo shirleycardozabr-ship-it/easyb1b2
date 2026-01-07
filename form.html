@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EasyB1B2 — Formulário</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#form">Pular para o formulário</a>
+  <main id="main" class="container" role="main">
+    <h1 data-i18n="form_title">Formulário</h1>
+    <p data-i18n="form_desc">Preencha os dados para gerar o PDF do pedido.</p>
+
+    <form id="visa-form" novalidate>
+      <div>
+        <label for="fullName">Nome completo</label>
+        <input id="fullName" name="fullName" type="text" required aria-required="true">
+      </div>
+
+      <div>
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" required aria-required="true">
+      </div>
+
+      <div>
+        <label for="passport">Número do passaporte</label>
+        <input id="passport" name="passport" type="text" required aria-required="true">
+      </div>
+
+      <div style="margin-top:1rem; display:flex; gap:.5rem; justify-content:center;">
+        <button id="save-btn" type="submit" aria-label="Salvar e continuar">Salvar e continuar</button>
+        <a href="index.html" class="button-link" style="align-self:center; text-decoration:none;"><button type="button">Voltar</button></a>
+      </div>
+    </form>
+
+    <div id="form-status" role="status" aria-live="polite" class="sr-only"></div>
+  </main>
+
+  <script src="js/lang.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>
